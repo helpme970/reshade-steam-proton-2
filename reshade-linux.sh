@@ -315,7 +315,23 @@ VULKAN_SUPPORT=${VULKAN_SUPPORT:-0}
 GLOBAL_INI=${GLOBAL_INI:-"ReShade.ini"}
 
 # needs rework
-SHADER_REPOS=${SHADER_REPOS:-"https://github.com/CeeJayDK/SweetFX|sweetfx-shaders;https://github.com/martymcmodding/qUINT|martymc-shaders;https://github.com/BlueSkyDefender/AstrayFX|astrayfx-shaders;https://github.com/prod80/prod80-ReShade-Repository|prod80-shaders;https://github.com/crosire/reshade-shaders|reshade-shaders|slim"}
+SHADER_REPOS=${SHADER_REPOS:-"https://github.com/CeeJayDK/SweetFX|sweetfx-shaders;
+https://github.com/martymcmodding/qUINT|qUINT;
+https://github.com/BlueSkyDefender/AstrayFX|astrayfx-shaders;
+https://github.com/prod80/prod80-ReShade-Repository|prod80-shaders;
+https://github.com/crosire/reshade-shaders|reshade-shaders|slim;
+https://github.com/lumenitefx/LumeniteFX|lumenitefx;
+https://github.com/lordbean-git/reshade-shaders|lordbean;
+https://github.com/AlucardDH/dh-reshade-shaders|AlucardDH|develop;
+https://github.com/martymcmodding/iMMERSE|iMMERSE;
+https://github.com/martymcmodding/METEOR|METEOR;
+https://github.com/LordOfLunacy/Insane-Shaders|insane-shaders;
+https://github.com/mj-ehsan/NiceGuy-Shaders|niceguy;
+https://github.com/PthoEastCoast/Ptho-FX|pthofx;
+https://github.com/BarbatosAWLS/Reshade-Shaders|baba;
+https://github.com/Zenteon/ZN_FX|zn-fx;
+https://github.com/Zenteon/ZenteonFX|zenteon-fx"}
+SHADER_REPOS="${SHADER_REPOS//[$'\t\r\n']}" # remove newe lines from SHADER_REPOS
 RESHADE_VERSION=${RESHADE_VERSION:-"latest"}
 RESHADE_ADDON_SUPPORT=${RESHADE_ADDON_SUPPORT:-0}
 FORCE_RESHADE_UPDATE_CHECK=${FORCE_RESHADE_UPDATE_CHECK:-0}
@@ -533,7 +549,7 @@ echo "Do you want to (i)nstall or (u)ninstall ReShade for a DirectX or OpenGL ga
 if [[ $(checkStdin "(i/u): " "^(i|u)$") == "u" ]]; then
     getGamePath
     echo "Unlinking ReShade files."
-    LINKS="$(echo "$COMMON_OVERRIDES" | sed 's/ /.dll /g' | sed 's/$/.dll/') ReShade.ini ReShade32.json ReShade64.json d3dcompiler_47.dll Shaders Textures ReShade_shaders ${LINK_PRESET}"
+    LINKS="$(echo "$COMMON_OVERRIDES" | sed 's/ /.dll /g' | sed 's/$/.dll/') ReShade32.json ReShade64.json d3dcompiler_47.dll Shaders Textures ReShade_shaders ${LINK_PRESET}"
     for link in $LINKS; do
         if [[ -L $gamePath/$link ]]; then
             echo "Unlinking \"$gamePath/$link\"."
@@ -542,7 +558,7 @@ if [[ $(checkStdin "(i/u): " "^(i|u)$") == "u" ]]; then
     done
     if [[ $DELETE_RESHADE_FILES == 1 ]]; then
         echo "Deleting ReShade.log and ReShadePreset.ini"
-        rm -f "$gamePath/ReShade.log" "$gamePath/ReShadePreset.ini"
+        rm -f "$gamePath/ReShade.log" "$gamePath/ReShadePreset.ini" "$gamePath/ReShade.ini"
     fi
     echo "Finished uninstalling ReShade for '$gamePath'."
     echo -e "\e[40m\e[32mMake sure to remove or change the \e[34mWINEDLLOVERRIDES\e[32m environment variable.\e[0m"
